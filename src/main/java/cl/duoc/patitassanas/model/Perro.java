@@ -41,6 +41,10 @@ public class Perro extends Mascota{
 
     @Override
     public String generarResumenClinico() {
-        return "";
+        if (isVacunaAntirrabica()) {
+            return "Perro " + getNombreMascota() + " (" + tamano + "): Vacuna antirrábica al día. Control anual.";
+        } else {
+            return "Perro " + getNombreMascota() + " (" + tamano + "): Sin antirrábica al día. Se aplicó refuerzo; reposo 48 hrs.";
+        }
     }
 }
