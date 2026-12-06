@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="cl.duoc.patitassanas.controller.FormularioController"
+            stylesheets="@estilos.css" prefWidth="720" prefHeight="450">
+    <top>
+        <VBox styleClass="header-bar">
+            <Label fx:id="lblTituloFormulario" text="Registrar Nueva Atención Clínica" styleClass="header-title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+            <TitledPane text="1. Datos del Tutor (Máximo 3 mascotas por tutor)" collapsible="false">
+                <VBox spacing="8">
+                    <HBox spacing="10">
+                        <TextField fx:id="txtRutTutor" promptText="RUT (ej: 12345678-9)" prefWidth="170"/>
+                        <TextField fx:id="txtNombreTutor" promptText="Nombre Completo del Tutor" prefWidth="280"/>
+                        <TextField fx:id="txtTelefonoTutor" promptText="Teléfono (9 dígitos)" prefWidth="170"/>
+                    </HBox>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="2. Datos de la Mascota" collapsible="false">
+                <VBox spacing="10">
+                    <HBox spacing="10">
+                        <TextField fx:id="txtCodigoFicha" promptText="Código (ej: VET-PER104)" prefWidth="160"/>
+                        <ComboBox fx:id="cmbTipo" promptText="Tipo Mascota" prefWidth="130"/>
+                        <TextField fx:id="txtNombreMascota" promptText="Nombre Mascota" prefWidth="180"/>
+                    </HBox>
+                    <HBox spacing="10">
+                        <TextField fx:id="txtEdad" promptText="Edad (0-30)" prefWidth="110"/>
+                        <TextField fx:id="txtPeso" promptText="Peso kg" prefWidth="110"/>
+                        <ComboBox fx:id="cmbEstado" promptText="Estado Clínico" prefWidth="170"/>
+                    </HBox>
+
+                    <HBox spacing="15">
+                        <HBox fx:id="boxPerro" spacing="10" alignment="CENTER_LEFT" styleClass="subpanel-tipo">
+                            <Label text="Perro:" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="cmbTamano" promptText="Tamaño"/>
+                            <CheckBox fx:id="chkVacuna" text="Vacuna Antirrábica al día"/>
+                        </HBox>
+
+                        <HBox fx:id="boxGato" spacing="10" alignment="CENTER_LEFT" styleClass="subpanel-tipo">
+                            <Label text="Gato:" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="cmbEstiloVida" promptText="Estilo de Vida"/>
+                            <CheckBox fx:id="chkEsterilizado" text="Esterilizado"/>
+                        </HBox>
+                    </HBox>
+                </VBox>
+            </TitledPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="footer-bar">
+            <Label fx:id="lblMensajeForm" text="Complete los datos y presione Guardar Ficha."/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnGuardar" text="Guardar Ficha" onAction="#onGuardar" styleClass="btn-primario"/>
+            <Button text="Cancelar y Volver" onAction="#onCancelar"/>
+        </HBox>
+    </bottom>
+</BorderPane>
