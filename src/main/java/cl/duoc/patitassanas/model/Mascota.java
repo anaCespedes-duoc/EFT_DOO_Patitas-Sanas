@@ -1,46 +1,53 @@
 package cl.duoc.patitassanas.model;
 
+import java.util.List;
+
 public abstract class Mascota implements IClinicaAtencion {
+
+    private static final List<String> ESTADOS_VALIDOS = List.of(
+            "En espera", "En consulta", "En observación", "Alta médica"
+    );
+
     private String codigoFicha;
-    private String nombreMascota;
+    private String nombre;
     private int edad;
     private double peso;
     private String estado;
     private Tutor tutor;
 
-    public Mascota() {}
-
-    public Mascota(String codigoFicha, String nombreMascota, int edad, double peso, String estado, Tutor tutor) {
+    public Mascota(String codigoFicha, String nombre, int edad, double peso, String estado, Tutor tutor) {
         setCodigoFicha(codigoFicha);
-        setNombreMascota(nombreMascota);
+        setNombre(nombre);
         setEdad(edad);
         setPeso(peso);
         setEstado(estado);
         setTutor(tutor);
     }
 
-    public abstract double calcularCostoAtencion();
+    public abstract String getTipo();
+
+    public abstract double getCostoAtencion();
 
     public String getCodigoFicha() {
         return codigoFicha;
     }
 
     public void setCodigoFicha(String codigoFicha) {
-        if  (codigoFicha == null || codigoFicha.trim().toUpperCase().startsWith("VET-") || codigoFicha.trim().length() !=10){
-            throw new IllegalArgumentException("El código debe tener formato VET-XXX000 (10 caracteres).");
+        if (codigoFicha == null || !codigoFicha.trim().matches("VET-[A-Z]{3}\\d{3}")) {
+            throw new IllegalArgumentException("El código de ficha debe tener formato VET-XXX000 (ej: VET-PER104).");
         }
-        this.codigoFicha = codigoFicha.trim().toUpperCase();
+        this.codigoFicha = codigoFicha.trim();
     }
 
-    public String getNombreMascota() {
-        return nombreMascota;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setNombreMascota(String nombreMascota) {
-        if  (nombreMascota == null || nombreMascota.isEmpty()){
+    public void setNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre de la mascota es obligatorio.");
         }
-        this.nombreMascota = nombreMascota.trim();
+        this.nombre = nombre.trim();
     }
 
     public int getEdad() {
@@ -48,8 +55,8 @@ public abstract class Mascota implements IClinicaAtencion {
     }
 
     public void setEdad(int edad) {
-        if  (edad < 0 ||  edad > 30){
-            throw new IllegalArgumentException("El rango de edad es entre 0 y 30 años.");
+        if (edad < 0 || edad > 30) {
+            throw new IllegalArgumentException("La edad debe estar entre 0 y 30 años.");
         }
         this.edad = edad;
     }
@@ -59,8 +66,8 @@ public abstract class Mascota implements IClinicaAtencion {
     }
 
     public void setPeso(double peso) {
-        if   (peso < 0.0 || peso > 100.0){
-            throw new IllegalArgumentException("El rango de peso es entre 0 y 100.0 KG");
+        if (peso <= 0.0 || peso > 100.0) {
+            throw new IllegalArgumentException("El peso debe ser mayor a 0,0 y hasta 100,0 kg.");
         }
         this.peso = peso;
     }
@@ -70,12 +77,11 @@ public abstract class Mascota implements IClinicaAtencion {
     }
 
     public void setEstado(String estado) {
-        if    (estado == null || estado.isEmpty()){
-            this.estado = "En espera";
-        }else{
-            this.estado = estado.trim();
+        String estadoFinal = (estado == null || estado.trim().isEmpty()) ? "En espera" : estado.trim();
+        if (!ESTADOS_VALIDOS.contains(estadoFinal)) {
+            throw new IllegalArgumentException("Estado clínico no válido.");
         }
-
+        this.estado = estadoFinal;
     }
 
     public Tutor getTutor() {
@@ -83,9 +89,32 @@ public abstract class Mascota implements IClinicaAtencion {
     }
 
     public void setTutor(Tutor tutor) {
-        if    (tutor == null){
-            throw new IllegalArgumentException("Mascota debe tener tutor asignado.");
+        if (tutor == null) {
+            throw new IllegalArgumentException("La mascota debe tener un tutor asociado.");
         }
         this.tutor = tutor;
     }
+
+    // Getters auxiliares para mostrar todos los datos en la TableView
+    public String getNombreTutor() {
+        return tutor.getNombreCompleto();
+    }
+
+    public String getRutTutor() {
+        return tutor.getRut();
+    }
+
+    public String getTelefonoTutor() {
+        return tutor.getTelefono();
+    }
+
+    public String getDetalleEspecifico() {
+        if (this instanceof Perro p) {
+            return p.getTamano() + (p.isVacunaAntirrabica() ? " | Vacuna al día" : " | Sin vacuna");
+        } else if (this instanceof Gato g) {
+            return g.getEstiloVida() + (g.isEsterilizado() ? " | Esterilizado" : " | No esterilizado");
+        }
+        return "";
+    }
 }
+

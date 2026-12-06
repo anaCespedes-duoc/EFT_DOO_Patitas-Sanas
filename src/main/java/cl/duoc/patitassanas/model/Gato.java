@@ -1,20 +1,42 @@
 package cl.duoc.patitassanas.model;
 
+import java.util.List;
+
 public class Gato extends Mascota {
+
+    private static final List<String> ESTILOS_VALIDOS = List.of("Interior", "Exterior");
+
     private String estiloVida;
     private boolean esterilizado;
 
-    public Gato() {
-    }
-
-    public Gato(String codigoFicha, String nombreMascota, int edad, double peso, String estado, Tutor tutor) {
-        super(codigoFicha, nombreMascota, edad, peso, estado, tutor);
+    public Gato(String codigoFicha, String nombre, int edad, double peso, String estado, Tutor tutor,
+                String estiloVida, boolean esterilizado) {
+        super(codigoFicha, nombre, edad, peso, estado, tutor);
         setEstiloVida(estiloVida);
-        esterilizado = esterilizado;
+        this.esterilizado = esterilizado;
     }
 
-    public boolean isEsterilizado() {
-        return esterilizado;
+    @Override
+    public String getTipo() {
+        return "Gato";
+    }
+
+    @Override
+    public double getCostoAtencion() {
+        double total = 18000;
+        if ("Exterior".equals(estiloVida)) {
+            total += 4000;
+        }
+        if (esterilizado) {
+            total -= 2000;
+        }
+        return total;
+    }
+
+    @Override
+    public String generarResumenClinico() {
+        String infoEst = esterilizado ? "Esterilizado." : "No esterilizado.";
+        return "Gato (" + estiloVida + ") - " + infoEst;
     }
 
     public String getEstiloVida() {
@@ -22,36 +44,17 @@ public class Gato extends Mascota {
     }
 
     public void setEstiloVida(String estiloVida) {
-        if  (estiloVida != null || estiloVida.trim().isEmpty()) {}
+        if (estiloVida == null || !ESTILOS_VALIDOS.contains(estiloVida.trim())) {
+            throw new IllegalArgumentException("El estilo de vida del gato debe ser Interior o Exterior.");
+        }
         this.estiloVida = estiloVida.trim();
     }
 
-    @Override
-    public double calcularCostoAtencion() {
-        double costo = 18000;
-        if (estiloVida != null || estiloVida.equalsIgnoreCase("Exterior")) {
-            costo = costo +4000;
-        }
-        if (isEsterilizado()) {
-            costo = costo -2000;
-        }
-        return costo;
+    public boolean isEsterilizado() {
+        return esterilizado;
     }
 
-    @Override
-    public String generarResumenClinico() {
-        String resumen = "Gato: "+ getNombreMascota();
-        if (estiloVida!=null || estiloVida.equalsIgnoreCase("Exterior")) {
-            resumen= resumen + "Estilo exterior: reforzar desparasitación mensual. ";
-        }else {
-            resumen = resumen + "Estilo interior: mantener enriquecimiento ambiental y control de peso. ";
-        }
-
-        if (isEsterilizado()) {
-            resumen = resumen + "Paciente esterilizado (descuento aplicado).";
-        }else{
-            resumen = resumen + "Se sugiere programar evaluación de esterilización.";
-        }
-        return resumen;
+    public void setEsterilizado(boolean esterilizado) {
+        this.esterilizado = esterilizado;
     }
 }
