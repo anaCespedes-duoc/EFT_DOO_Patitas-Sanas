@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="cl.duoc.patitassanas.controller.ClinicaController"
+            stylesheets="@estilos.css" prefWidth="1180" prefHeight="620">
+    <top>
+        <VBox styleClass="header-bar">
+            <Label text="Clínica Veterinaria Patitas Sanas - Gestión de Atención" styleClass="header-title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="+ Nueva Atención" onAction="#onAbrirNuevo" styleClass="btn-primario"/>
+                <Button text="Editar Seleccionada" onAction="#onAbrirEditar" styleClass="btn-editar"/>
+                <Button text="Eliminar Ficha" onAction="#onEliminar" styleClass="btn-eliminar"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Buscar:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" promptText="Código ficha, RUT o nombre tutor..." prefWidth="260"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Cambiar Estado Clínico:" style="-fx-font-weight: bold;"/>
+
+                <Button text="En espera" onAction="#onMarcarEspera" styleClass="estado-espera"/>
+                <Button text="En consulta" onAction="#onMarcarConsulta" styleClass="estado-consulta"/>
+                <Button text="En observación" onAction="#onMarcarObservacion" styleClass="estado-observacion"/>
+                <Button text="Alta médica" onAction="#onMarcarAlta" styleClass="estado-alta"/>
+            </HBox>
+
+            <TableView fx:id="tablaMascotas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código Ficha" prefWidth="105"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="65"/>
+                    <TableColumn fx:id="colNombre" text="Mascota" prefWidth="110"/>
+                    <TableColumn fx:id="colEdad" text="Edad" prefWidth="55"/>
+                    <TableColumn fx:id="colPeso" text="Peso (kg)" prefWidth="75"/>
+                    <TableColumn fx:id="colDetalle" text="Características Propias" prefWidth="175"/>
+                    <TableColumn fx:id="colRutTutor" text="RUT Tutor" prefWidth="105"/>
+                    <TableColumn fx:id="colTutor" text="Nombre Tutor" prefWidth="150"/>
+                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="95"/>
+                    <TableColumn fx:id="colEstado" text="Estado Clínico" prefWidth="115"/>
+                    <TableColumn fx:id="colCosto" text="Costo ($)" prefWidth="95"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer-bar">
+            <Label fx:id="lblMensaje" text="Sistema listo."/>
+        </HBox>
+    </bottom>
+</BorderPane>
