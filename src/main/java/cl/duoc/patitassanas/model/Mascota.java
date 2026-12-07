@@ -33,10 +33,19 @@ public abstract class Mascota implements IClinicaAtencion {
     }
 
     public void setCodigoFicha(String codigoFicha) {
-        if (codigoFicha == null || !codigoFicha.trim().matches("VET-[A-Z]{3}\\d{3}")) {
+        if (codigoFicha == null || !codigoFicha.trim().toUpperCase().matches("VET-[A-Z]{3}\\d{3}")) {
             throw new IllegalArgumentException("El código de ficha debe tener formato VET-XXX000 (ej: VET-PER104).");
         }
-        this.codigoFicha = codigoFicha.trim();
+        String limpio = codigoFicha.trim().toUpperCase();
+        String tipo = getTipo();
+
+        if ("Perro".equals(tipo) && !limpio.startsWith("VET-PER")) {
+            throw new IllegalArgumentException("Para un Perro el código debe comenzar con VET-PER (ej: VET-PER104).");
+        }
+        if ("Gato".equals(tipo) && !(limpio.startsWith("VET-GAT") || limpio.startsWith("VET-CAT"))) {
+            throw new IllegalArgumentException("Para un Gato el código debe comenzar con VET-GAT o VET-CAT (ej: VET-GAT029).");
+        }
+        this.codigoFicha = limpio;
     }
 
     public String getNombre() {
@@ -95,7 +104,6 @@ public abstract class Mascota implements IClinicaAtencion {
         this.tutor = tutor;
     }
 
-    // Getters auxiliares para mostrar todos los datos en la TableView
     public String getNombreTutor() {
         return tutor.getNombreCompleto();
     }
@@ -117,4 +125,3 @@ public abstract class Mascota implements IClinicaAtencion {
         return "";
     }
 }
-
